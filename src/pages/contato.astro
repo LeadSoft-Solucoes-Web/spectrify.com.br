@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { FORMSPREE_ENDPOINT } from '../config';
+import { FORMSPREE_ENDPOINT, RECAPTCHA_SITE_KEY } from '../config';
 ---
 <Base
   titulo="Contato"
@@ -20,7 +20,7 @@ import { FORMSPREE_ENDPOINT } from '../config';
       <h1>Vamos conversar.</h1>
       <p class="lead">Parcerias, investimento ou imprensa: conte um pouco e a gente responde pessoalmente.</p>
 
-      <form id="form" action={FORMSPREE_ENDPOINT} method="POST" novalidate>
+      <form id="form" action={FORMSPREE_ENDPOINT} method="POST" data-sitekey={RECAPTCHA_SITE_KEY} novalidate>
         <div class="campo">
           <label for="nome">Nome</label>
           <input id="nome" name="nome" type="text" autocomplete="name" required />
@@ -55,6 +55,8 @@ import { FORMSPREE_ENDPOINT } from '../config';
 
         <button class="btn" type="submit">Enviar mensagem</button>
         <p id="status" role="status" aria-live="polite" class="status"></p>
+        <p class="recaptcha">Este site é protegido pelo reCAPTCHA e se aplicam a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade<span class="sr-only"> (abre em nova aba)</span></a> e os <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Termos de Serviço<span class="sr-only"> (abre em nova aba)</span></a> do Google.</p>
+        <noscript><p class="status erro">Para enviar pelo formulário é preciso ativar o JavaScript. Ou escreva para juntos@spectrify.com.br.</p></noscript>
       </form>
 
       <p class="alt-contato">Prefere e-mail? <a href="mailto:juntos@spectrify.com.br">juntos@spectrify.com.br</a><br />Imprensa: <a href="mailto:imprensa@spectrify.com.br">imprensa@spectrify.com.br</a> · Investidores: <a href="mailto:investidores@spectrify.com.br">investidores@spectrify.com.br</a></p>
@@ -65,12 +67,34 @@ import { FORMSPREE_ENDPOINT } from '../config';
     (function () {
       var f = document.getElementById('form'), s = document.getElementById('status');
       if (!f) return;
+      var chave = f.dataset.sitekey, pronto = null;
+      // O script do Google só é carregado quando a pessoa interage com o formulário,
+      // para não pesar a página nem o Lighthouse.
+      function carregar() {
+        if (pronto) return pronto;
+        pronto = new Promise(function (ok, erro) {
+          var t = document.createElement('script');
+          t.src = 'https://www.google.com/recaptcha/api.js?render=' + chave;
+          t.async = true;
+          t.onload = function () { window.grecaptcha.ready(ok); };
+          t.onerror = erro;
+          document.head.appendChild(t);
+        });
+        return pronto;
+      }
+      ['focusin', 'pointerdown'].forEach(function (ev) { f.addEventListener(ev, function () { carregar().catch(function () {}); }, { once: true }); });
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         s.className = 'status';
         if (!f.checkValidity()) { f.reportValidity(); s.textContent = 'Revise os campos obrigatórios.'; s.classList.add('erro'); return; }
         var b = f.querySelector('button'); b.disabled = true; s.textContent = 'Enviando…';
-        fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+        carregar()
+          .then(function () { return window.grecaptcha.execute(chave, { action: 'contato' }); })
+          .then(function (token) {
+            var dados = new FormData(f);
+            dados.set('g-recaptcha-response', token);
+            return fetch(f.action, { method: 'POST', body: dados, headers: { Accept: 'application/json' } });
+          })
           .then(function (r) {
             if (!r.ok) throw new Error();
             f.reset(); s.textContent = 'Mensagem enviada. Obrigado! Responderemos em breve.'; s.classList.add('ok');
@@ -81,6 +105,11 @@ import { FORMSPREE_ENDPOINT } from '../config';
     })();
   </script>
 </Base>
+
+<style is:global>
+  /* O selo do reCAPTCHA fica oculto porque o aviso de uso aparece no formulário, como o Google permite. */
+  .grecaptcha-badge { visibility: hidden; }
+</style>
 
 <style>
   form { margin-top: 2rem; display: grid; gap: 1.25rem; }
@@ -97,6 +126,8 @@ import { FORMSPREE_ENDPOINT } from '../config';
   .check label { font-weight: 400; color: var(--ink-muted); }
   .mel { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .status { min-height: 1.5rem; margin: 0; font-weight: 500; }
+  .recaptcha { margin: 0; font-size: 0.8rem; color: var(--ink-muted); }
+  .recaptcha a { color: var(--ink-muted); }
   .status.ok { color: var(--genuino); }
   .status.erro { color: #ff6b7a; }
   :global(:root[data-theme='light']) .status.erro { color: #c21f33; }

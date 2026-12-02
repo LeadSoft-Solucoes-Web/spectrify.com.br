@@ -1,0 +1,195 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Frasco from '../components/Frasco.astro';
+
+const valores = [
+  { icone: 'genuino', titulo: 'Verdade', texto: 'Dizemos o que a Spectrify faz e também o que ela não faz. Promessa grande demais é mais uma forma de fraude.' },
+  { icone: 'ajuda', titulo: 'Clareza', texto: 'Linguagem simples, resultado claro e sempre o próximo passo. Ninguém precisa entender de tecnologia para confiar.' },
+  { icone: 'usuarios', titulo: 'Parceria', texto: 'Juntos pela qualidade: marca, fábrica, oficina e quem dirige ganham quando o produto honesto é reconhecido.' },
+  { icone: 'perfil', titulo: 'Respeito', texto: 'Privacidade e a LGPD no desenho, não como remendo. Coletamos o necessário, com finalidade clara.' },
+  { icone: 'certificado', titulo: 'Acessibilidade', texto: 'Cor e forma, teclado, leitor de tela e contraste. Um produto que prova a verdade não pode excluir ninguém.' },
+];
+---
+<Base
+  titulo="Sobre a Spectrify"
+  descricao="Propósito, missão e visão da Spectrify: devolver a confiança ao que vai dentro do motor. Conheça a marca, o que defendemos e quem está por trás."
+  caminho="/sobre/"
+  og="/og/sobre.png"
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'Sobre a Spectrify',
+    url: 'https://spectrify.com.br/sobre/',
+  }]}
+>
+  <section class="topo">
+    <div class="wrap duas-col">
+      <div>
+        <span class="eyebrow">Sobre</span>
+        <h1>Devolver a confiança ao que vai dentro do motor.</h1>
+        <p class="lead">A Spectrify existe para que comprar óleo de verdade deixe de ser uma questão de sorte.</p>
+      </div>
+      <div class="par" aria-hidden="true">
+        <Frasco estado="genuino" tamanho={130} />
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="narrow">
+      <span class="eyebrow reveal">Por que existimos</span>
+      <h2 class="reveal">Um motor é mais do que uma peça.</h2>
+      <p class="reveal">Para quem entrega encomendas, a van é o salário do mês. Para uma família, o carro é o caminho da escola e do hospital. Para o caminhoneiro, o motor é a estrada inteira.</p>
+      <p class="reveal">Nessas horas, ninguém quer saber de conceito de lubrificação. Quer saber se o óleo que pagou é o óleo que entrou. Hoje, na maioria das vezes, a resposta depende de acreditar no que está escrito no frasco.</p>
+      <p class="reveal">A gente acha que isso não basta. Quem faz o certo merece ser reconhecido, e quem confia merece poder conferir.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow reveal">A escala</span>
+      <h2 class="reveal">Um problema grande demais para ser tratado frasco a frasco.</h2>
+      <div class="escala">
+        <article class="reveal">
+          <p class="grande">+1 bi</p>
+          <p>de litros de lubrificantes circulam todo ano no Brasil.</p>
+        </article>
+        <article class="reveal">
+          <p class="grande">7% a 10%</p>
+          <p>é a estimativa do setor para o óleo de motor fraudado. Dezenas de milhões de litros por ano.</p>
+        </article>
+        <article class="reveal">
+          <p class="grande">Alguém</p>
+          <p>por trás de cada litro: quem trabalha, leva os filhos à escola ou só quer chegar em casa com o carro funcionando.</p>
+        </article>
+      </div>
+      <p class="reveal nota">Não existe número oficial. Usamos a estimativa do setor e dizemos isso abertamente.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap tres">
+      <article class="card reveal">
+        <Icon nome="info" tamanho={28} class="ic" />
+        <h2>Propósito</h2>
+        <p>Proteger quem depende de um motor e quem trabalha honestamente para movê-lo, devolvendo a confiança entre quem fabrica, quem vende e quem usa.</p>
+      </article>
+      <article class="card reveal">
+        <Icon nome="scan" tamanho={28} class="ic" />
+        <h2>Missão</h2>
+        <p>Dar a quem fabrica, vende e usa lubrificantes uma prova simples, rápida e justa de autenticidade, que torne a falsificação mais cara, mais arriscada e rastreável.</p>
+      </article>
+      <article class="card reveal">
+        <Icon nome="mapa-calor" tamanho={28} class="ic" />
+        <h2>Visão</h2>
+        <p>Um Brasil em que nenhum frasco de lubrificante chega ao motor sem deixar prova de onde veio, e em que conferir isso é tão natural quanto olhar o preço.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      <figure class="frase reveal">
+        <blockquote>“Saber quem, onde e quando abriu o lacre do seu produto, não tem preço.”</blockquote>
+        <figcaption>Lucas Tavares, arquiteto e autor do projeto</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow reveal">No que acreditamos</span>
+      <h2 class="reveal">Cinco compromissos.</h2>
+      <div class="grid">
+        {valores.map((v) => (
+          <article class="card reveal">
+            <span class="ico"><Icon nome={v.icone} tamanho={28} /></span>
+            <h3>{v.titulo}</h3>
+            <p>{v.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap duas">
+      <div class="reveal">
+        <span class="eyebrow">A marca</span>
+        <h2>A sombra que prova o original.</h2>
+        <p>Todo objeto real projeta uma sombra que só existe porque ele existe. A Spectrify faz o mesmo com cada frasco: joga luz sobre o lacre e mostra quem o abriu, onde e quando.</p>
+        <p>Na física, cada elemento químico tem um conjunto único de linhas espectrais, que o identifica à distância. A Spectrify dá a cada frasco a sua impressão digital.</p>
+        <p>O símbolo é uma onda. A metade de cima é o original, em azul-noite. A de baixo é a sombra, em ciano. Juntas, medem exatamente um comprimento de onda, e o corte fica no ponto em que a onda cruza o zero.</p>
+      </div>
+      <div class="reveal simbolo">
+        <img src="/brand/simbolo-cor-escuro.svg" alt="Símbolo da Spectrify: uma onda em duas metades, o original em branco e a sombra em ciano" width="150" height="243" class="s-escuro" />
+        <img src="/brand/simbolo-cor-claro.svg" alt="Símbolo da Spectrify: uma onda em duas metades, o original em azul-noite e a sombra em ciano" width="150" height="243" class="s-claro" />
+        <ul class="cores" aria-label="Cores da marca">
+          <li><span style="background:#0b1f4d"></span>nadir<small>autoridade</small></li>
+          <li><span style="background:#1e4fd6"></span>onda<small>ação</small></li>
+          <li><span style="background:#2ad4e8"></span>espectro<small>revelação</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt por-tras">
+    <img class="lambda" src="/brand/leadsoft/lambda-contorno.webp" alt="" width="520" height="814" loading="lazy" decoding="async" aria-hidden="true" />
+    <div class="narrow">
+      <span class="eyebrow reveal">Quem está por trás</span>
+      <h2 class="reveal">Feita por quem entende de dados.</h2>
+      <p class="reveal">A Spectrify é produzida em Curitiba pela Lucas R Tavares Tech.</p>
+      <p class="reveal">O projeto é idealizado e arquitetado por <a href="https://lucasrtavares.com.br" target="_blank" rel="noopener">Lucas R Tavares<span class="sr-only"> (abre em nova aba)</span></a>, engenheiro de software com quase duas décadas de experiência em .NET e modelagem de dados.</p>
+      <p class="reveal assina">
+        <a href="https://leadsoft.inf.br" target="_blank" rel="noopener" class="leadsoft" aria-label="LeadSoft, abre em nova aba">
+          <img class="ls-escuro" src="/brand/leadsoft/leadsoft-branco.webp" alt="LeadSoft" width="360" height="129" loading="lazy" decoding="async" />
+          <img class="ls-claro" src="/brand/leadsoft/leadsoft-tinta.webp" alt="LeadSoft" width="360" height="129" loading="lazy" decoding="async" />
+        </a>
+      </p>
+      <p class="reveal"><a class="btn" href="/contato/">Conversar com a equipe</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .topo { padding-block: clamp(2.5rem, 8vw, 5rem); }
+  .duas-col { display: grid; gap: 2rem; grid-template-columns: 1.5fr 1fr; align-items: center; }
+  .par { display: grid; place-items: center; }
+  .escala { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .escala article { border-top: 2px solid var(--espectro); padding-top: 1rem; }
+  .escala p { margin: 0; color: var(--ink-muted); }
+  .escala .grande { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 700; color: var(--espectro-ink); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem; }
+  .nota { color: var(--ink-muted); font-size: 0.95rem; margin-top: 1.5rem; }
+  .tres { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .card h2 { font-size: 1.6rem; }
+  .frase { margin: 0; text-align: center; }
+  .frase blockquote { margin: 0 0 1rem; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  .frase figcaption { color: var(--ink-muted); }
+  .ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1rem; color: var(--espectro-ink); background: color-mix(in srgb, var(--espectro) 14%, transparent); }
+  .duas { display: grid; gap: 3rem; grid-template-columns: 1.3fr 1fr; align-items: center; }
+  .simbolo { display: grid; justify-items: center; gap: 1.5rem; }
+  .s-claro { display: none; }
+  :global(:root[data-theme='light']) .s-claro { display: block; }
+  :global(:root[data-theme='light']) .s-escuro { display: none; }
+  .cores { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
+  .cores li { display: grid; justify-items: center; gap: 0.25rem; font: 500 0.85rem var(--mono); }
+  .cores span { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); }
+  .cores small { font: 400 0.8rem var(--sans); color: var(--ink-muted); }
+  .por-tras { position: relative; overflow: hidden; }
+  .por-tras > .narrow { position: relative; z-index: 1; }
+  .lambda { position: absolute; right: max(2%, calc(50% - 38rem)); top: 50%; translate: 0 -50%; height: 130%; width: auto; opacity: 0.14; pointer-events: none; user-select: none; }
+  .assina { margin: 1.5rem 0; }
+  .leadsoft { display: inline-block; opacity: 0.75; transition: opacity var(--t-padrao) var(--curva); }
+  .leadsoft:hover, .leadsoft:focus-visible { opacity: 1; }
+  .leadsoft img { height: 26px; width: auto; display: block; }
+  .ls-claro { display: none !important; }
+  :global(:root[data-theme='light']) .ls-claro { display: block !important; }
+  :global(:root[data-theme='light']) .ls-escuro { display: none !important; }
+  :global(:root[data-theme='light']) .lambda { opacity: 0.22; }
+  @media (max-width: 800px) { .duas-col, .duas { grid-template-columns: 1fr; } .par { justify-items: start; } .lambda { right: -12%; opacity: 0.1; } }
+</style>
+
+<style is:global>
+  .card .ic { color: var(--espectro-ink); margin-bottom: 0.75rem; }
+</style>

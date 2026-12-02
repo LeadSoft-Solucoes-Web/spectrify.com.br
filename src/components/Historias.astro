@@ -1,0 +1,77 @@
+---
+import Frasco from './Frasco.astro';
+
+interface Props { limite?: number; titulo?: string; }
+const { limite = 5, titulo = 'Cinco histórias que o frasco conta.' } = Astro.props;
+
+// Cenários fictícios, baseados nas situações que a plataforma foi desenhada para resolver.
+const todas = [
+  {
+    estado: 'suspeito' as const,
+    quando: 'A carga que não chegou',
+    historia: 'Um caminhão com milhares de frascos foi roubado na estrada. Semanas depois, parte da carga aparece à venda em lojas de bairro, a preço de ocasião.',
+    app: 'A marca bloqueia os códigos da carga roubada. Quem lê um desses frascos vê o aviso: a marca restringiu este produto, não use e fale com o vendedor.',
+    desc: 'Frasco de óleo com selo de resultado suspeito (losango laranja)',
+  },
+  {
+    estado: 'suspeito' as const,
+    quando: 'O frasco que parecia perfeito',
+    historia: 'Uma fábrica clandestina imita rótulo, tampa e até um código no formato da Spectrify. O frasco é bonito. O código, porém, não existe.',
+    app: 'O app avisa que o código tem o formato da Spectrify, mas não consta no sistema. Orienta a não usar o produto e a denunciar.',
+    desc: 'Frasco de óleo com selo de resultado suspeito (losango laranja)',
+  },
+  {
+    estado: 'suspeito' as const,
+    quando: 'A embalagem de segunda vida',
+    historia: 'Frascos vazios, descartados em um ferro-velho, voltam a circular reenchidos com óleo de qualidade duvidosa e fechados com tampas novas.',
+    app: 'Como cada código abre uma vez só, a segunda leitura mostra que o frasco já foi aberto antes, quando e onde. Se não foi você, algo está errado.',
+    desc: 'Frasco de óleo com selo de resultado suspeito (losango laranja)',
+  },
+  {
+    estado: 'genuino' as const,
+    quando: 'A troca em que tudo deu certo',
+    historia: 'Na oficina, o técnico inicia a troca, faz a verificação em duas etapas no app, abrindo o frasco entre uma e outra. Tudo confere.',
+    app: 'Resultado genuíno, com o lote e o produto na tela. A troca fica registrada no histórico do veículo e o cliente recebe o registro.',
+    desc: 'Frasco de óleo com selo de resultado genuíno (círculo verde com visto)',
+  },
+  {
+    estado: 'nenhum' as const,
+    quando: 'Dona Marlene e a câmera do celular',
+    historia: 'Dona Marlene aponta a câmera comum do celular para o QR de um frasco. Ela não tem o aplicativo instalado.',
+    app: 'Abre uma página com as informações oficiais do produto e a orientação de instalar o app e concluir a verificação. A página nunca diz que o produto é genuíno.',
+    desc: 'Frasco de óleo sem selo de resultado',
+  },
+];
+const itens = todas.slice(0, limite);
+---
+<section class="historias">
+  <div class="wrap">
+    <span class="eyebrow reveal">Na prática</span>
+    <h2 class="reveal">{titulo}</h2>
+    <p class="lead reveal">Cenários fictícios, inspirados nas situações que a Spectrify foi desenhada para enfrentar.</p>
+    <div class="lista">
+      {itens.map((h) => (
+        <article class="caso reveal">
+          <div class="vidro"><Frasco estado={h.estado} descricao={h.desc} tamanho={110} /></div>
+          <div class="texto">
+            <h3>{h.quando}</h3>
+            <p>{h.historia}</p>
+            <p class="app"><strong>O que a Spectrify mostra:</strong> {h.app}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .historias { background: var(--surface-100); }
+  .lista { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+  .caso { display: flex; gap: 1.25rem; align-items: center; background: var(--surface-000); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem; transition: transform var(--t-lento) var(--curva-rev), border-color var(--t-lento) var(--curva); }
+  .caso:hover { transform: translateY(-4px); border-color: var(--espectro); }
+  .vidro { flex: none; display: grid; place-items: center; width: 132px; }
+  .texto h3 { margin-bottom: 0.5rem; font-size: 1.2rem; }
+  .texto p { margin: 0 0 0.6rem; font-size: 1rem; color: var(--ink-muted); }
+  .texto .app { color: var(--ink); }
+  @media (max-width: 520px) { .caso { flex-direction: column; text-align: left; align-items: flex-start; } .vidro { width: 100%; } }
+</style>

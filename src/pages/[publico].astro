@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Frasco from '../components/Frasco.astro';
+import Aparelho from '../components/Aparelho.astro';
+import PainelMarca from '../components/PainelMarca.astro';
+import PainelLote from '../components/PainelLote.astro';
+import Linha from '../components/Linha.astro';
+import { publicos } from '../data/publicos';
+
+export function getStaticPaths() {
+  return publicos.map((p) => ({ params: { publico: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+};
+---
+<Base titulo={`Spectrify ${p.rotulo === 'Quem dirige' ? 'para quem dirige' : 'para ' + p.rotulo.toLowerCase()}`} descricao={p.resumo} caminho={`/${p.slug}/`} og={p.og} jsonLd={[faqLd]}>
+  <section class="topo">
+    <div class="wrap duas-col">
+      <div>
+        <span class="eyebrow">{p.rotulo}</span>
+        <h1>{p.titulo}</h1>
+        <p class="lead">{p.lead}</p>
+        <p><a class="btn" href="/contato/">{p.cta}</a></p>
+      </div>
+      <div class="par" aria-hidden="true"><Frasco estado="genuino" tamanho={130} /></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow reveal">Hoje</span>
+      <h2 class="reveal">O que pesa no seu dia.</h2>
+      <ul class="dores">
+        {p.dores.map((d) => <li class="reveal"><Icon nome="atencao" tamanho={24} class="d" /><span>{d}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow reveal">O que muda</span>
+      <h2 class="reveal">Com a Spectrify, você ganha.</h2>
+      <div class="grid">
+        {p.beneficios.map((b) => (
+          <article class="card reveal">
+            <span class="ico"><Icon nome={b.icone} tamanho={28} /></span>
+            <h3>{b.titulo}</h3>
+            <p>{b.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {p.slug === 'para-marcas' && (
+    <section>
+      <div class="wrap pratica">
+        <div class="tela reveal">
+          <Aparelho tipo="notebook" legenda="Painel da marca, com dados fictícios.">
+            <PainelMarca uid="pmk" />
+          </Aparelho>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">A visão da marca</span>
+          <h2>Estatísticas, mapa de calor e alertas, no mesmo lugar.</h2>
+          <ul class="lista-ok">
+            <li>Quantas leituras, quantas genuínas e quantas suspeitas, no período que você escolher.</li>
+            <li>Mapa de calor do Brasil para ver onde os frascos estão sendo lidos.</li>
+            <li>Alertas com evidência e recomendação do que fazer.</li>
+            <li>Filtros por produto, lote, região e período.</li>
+          </ul>
+          <p><a href="/na-pratica/">Ver mais telas na prática →</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {p.slug === 'para-envasadoras' && (
+    <section>
+      <div class="wrap">
+        <span class="eyebrow reveal">No chão de fábrica</span>
+        <h2 class="reveal">A esteira anda. O trabalho pesado acontece antes e depois.</h2>
+        <div class="reveal moldura"><Linha /></div>
+        <div class="pratica pratica-lote">
+          <div class="reveal">
+            <h3>A tela do lote mostra se tudo confere.</h3>
+            <p>Etapas do lote em um relance e uma conferência clara entre o que foi recebido, o que foi marcado e o que foi declarado com nota fiscal.</p>
+            <p><a href="/na-pratica/">Ver o chão de fábrica na prática →</a></p>
+          </div>
+          <div class="tela reveal">
+            <Aparelho tipo="notebook" legenda="Tela do lote, com dados fictícios.">
+              <PainelLote />
+            </Aparelho>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow reveal">Na prática</span>
+      <h2 class="reveal">{p.diaTitulo}.</h2>
+      <ol class="passos">
+        {p.dia.map((d, i) => (
+          <li class="reveal"><span class="num">0{i + 1}</span><h3>{d.titulo}</h3><p>{d.texto}</p></li>
+        ))}
+      </ol>
+      <figure class="persona reveal">
+        <blockquote>“{p.persona.fala}”</blockquote>
+        <figcaption><strong>{p.persona.nome}</strong> · {p.persona.papel} (personagem fictício)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      <span class="eyebrow reveal">Perguntas</span>
+      <h2 class="reveal">O que costumam perguntar.</h2>
+      <div class="faq">
+        {p.faq.map((f) => (
+          <details class="reveal"><summary>{f.p}</summary><p>{f.r}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="narrow chamada">
+      <h2 class="reveal">Vamos conversar?</h2>
+      <p class="lead reveal" style="margin-inline:auto">A Spectrify está em construção e quer ouvir quem vive esse problema.</p>
+      <p class="reveal"><a class="btn" href="/contato/">{p.cta}</a> <a class="btn ghost" href="/para-quem/">Ver outros públicos</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .topo { padding-block: clamp(2.5rem, 8vw, 5rem); }
+  .duas-col { display: grid; gap: 2rem; grid-template-columns: 1.5fr 1fr; align-items: center; }
+  .par { display: grid; place-items: center; }
+  .dores { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .dores li { display: flex; gap: 0.75rem; align-items: flex-start; background: var(--surface-000); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.1rem; color: var(--ink-muted); }
+  :global(.dores .d) { flex: none; color: #f2b01e; margin-top: 0.2rem; }
+  .ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1rem; color: var(--espectro-ink); background: color-mix(in srgb, var(--espectro) 14%, transparent); }
+  .passos { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .passos li { border-top: 2px solid var(--espectro); padding-top: 1rem; }
+  .passos p { color: var(--ink-muted); margin: 0; }
+  .num { display: block; font: 500 0.9rem var(--mono); color: var(--espectro-ink); margin-bottom: 0.5rem; }
+  .persona { margin: 2rem 0 0; padding-left: 1.25rem; border-left: 3px solid var(--espectro); }
+  blockquote { margin: 0 0 0.5rem; font-size: 1.3rem; font-weight: 500; line-height: 1.4; }
+  figcaption { color: var(--ink-muted); font-size: 0.95rem; }
+  .faq { margin-top: 1.5rem; display: grid; gap: 0.75rem; }
+  details { background: var(--surface-100); border: 1px solid var(--line); border-radius: var(--radius-md); }
+  summary { cursor: pointer; padding: 1rem 1.25rem; font-weight: 600; list-style: none; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font: 500 1.4rem var(--mono); color: var(--espectro-ink); transition: transform var(--t-padrao) var(--curva); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0; padding: 0 1.25rem 1.25rem; color: var(--ink-muted); }
+  .pratica { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1.5fr 1fr; }
+  .pratica-lote { grid-template-columns: 1fr 1.4fr; margin-top: 2rem; }
+  .moldura { background: var(--surface-100); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem; margin-top: 1.5rem; overflow: hidden; }
+  .lista-ok { padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+  .lista-ok li::marker { color: var(--genuino); }
+  .chamada { text-align: center; }
+  .chamada .btn { margin: 0.25rem; }
+  @media (max-width: 900px) { .pratica, .pratica-lote { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) { .duas-col { grid-template-columns: 1fr; } .par { justify-items: start; } }
+</style>

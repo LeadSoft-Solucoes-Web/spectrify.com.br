@@ -1,0 +1,23 @@
+---
+// Busto ilustrativo de personagem fictício (estilo plano, cores da marca).
+interface Props { roupa?: string; pele?: string; cabelo?: string; estilo?: 'curto' | 'longo' | 'bone'; tamanho?: number; descricao?: string; }
+const { roupa = '#1e4fd6', pele = '#e0a97d', cabelo = '#2b1d14', estilo = 'curto', tamanho = 120, descricao = 'Personagem fictício' } = Astro.props;
+---
+<svg viewBox="0 0 120 130" width={tamanho} height={tamanho * 130 / 120} role="img" aria-label={descricao} focusable="false">
+  <!-- ombros -->
+  <path d="M6 130c0-26 20-38 54-38s54 12 54 38z" fill={roupa} />
+  <path d="M46 92l14 16 14-16" fill="#eaf0f6" />
+  <!-- pescoço -->
+  <rect x="50" y="76" width="20" height="20" rx="8" fill={pele} />
+  <!-- cabelo atrás -->
+  {estilo === 'longo' && <path d="M26 60c0-28 14-40 34-40s34 12 34 40v30c0 6-6 8-10 4V62H36v32c-4 4-10 2-10-4z" fill={cabelo} />}
+  <!-- rosto -->
+  <ellipse cx="60" cy="58" rx="24" ry="27" fill={pele} />
+  <!-- cabelo frente -->
+  {estilo === 'curto' && <path d="M36 54c-2-22 12-34 26-34 16 0 26 12 22 34-4-12-10-16-22-16s-20 6-26 16z" fill={cabelo} />}
+  {estilo === 'longo' && <path d="M36 52c0-18 10-28 26-28s22 10 22 28c-6-10-14-14-24-14s-18 4-24 14z" fill={cabelo} />}
+  {estilo === 'bone' && <><path d="M34 46c0-18 12-28 28-28s26 10 26 28z" fill={cabelo} /><path d="M32 46h60c4 0 4 6 0 6H32z" fill={cabelo} /></>}
+  <!-- olhos e sorriso -->
+  <circle cx="51" cy="60" r="2.4" fill="#0d1726" /><circle cx="69" cy="60" r="2.4" fill="#0d1726" />
+  <path d="M52 71c4 5 12 5 16 0" fill="none" stroke="#0d1726" stroke-width="2.2" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,50 @@
+---
+// Ilustração de uma linha de envase (alto nível, sem detalhes técnicos): frascos na esteira passando por estações.
+const frascos = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+---
+<svg class="linha" viewBox="0 0 900 270" role="img" aria-label="Ilustração de uma linha de envase: frascos de óleo andam em uma esteira e passam por três estações, preparação, identificação e conferência, até a expedição.">
+  <defs>
+    <symbol id="fr" viewBox="0 0 40 60">
+      <rect x="3" y="2" width="12" height="7" rx="2" fill="#f2b01e" />
+      <path d="M4 60V16q0-2 2-2h8l24 14q2 1 2 3V56q0 4-4 4z" fill="#1b3f8f" stroke="#0b1f4d" stroke-width="1.5" />
+      <rect x="6" y="30" width="22" height="24" rx="2" fill="#f4f6f9" /><rect x="6" y="30" width="22" height="6" rx="2" fill="#d3263c" />
+    </symbol>
+  </defs>
+  <rect width="900" height="270" fill="none" />
+  <!-- estações -->
+  <g font-family="Archivo Variable, Segoe UI, sans-serif" font-size="13" font-weight="600">
+    <g transform="translate(120 30)">
+      <rect width="150" height="96" rx="12" fill="#111926" stroke="#2a3647" />
+      <rect x="14" y="14" width="122" height="44" rx="6" fill="#16336f" /><path d="M26 26h60M26 36h90M26 46h40" stroke="#6c93ff" stroke-width="3" stroke-linecap="round" />
+      <text x="75" y="82" text-anchor="middle" fill="#eaf0f6">Preparação do lote</text>
+    </g>
+    <g transform="translate(375 30)">
+      <rect width="150" height="96" rx="12" fill="#111926" stroke="#2a3647" />
+      <path d="M40 66V32h70v34" fill="none" stroke="#2ad4e8" stroke-width="4" stroke-linejoin="round" /><rect x="52" y="44" width="46" height="14" rx="3" fill="#2ad4e8" />
+      <text x="75" y="86" text-anchor="middle" fill="#eaf0f6">Identificação</text>
+    </g>
+    <g transform="translate(630 30)">
+      <rect width="150" height="96" rx="12" fill="#111926" stroke="#2a3647" />
+      <circle cx="75" cy="40" r="20" fill="#0b8a62" /><path d="M65 40l7 7 14-15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="75" y="84" text-anchor="middle" fill="#eaf0f6">Conferência</text>
+    </g>
+  </g>
+  <!-- feixes de luz das estações -->
+  <g stroke="#2ad4e8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 5"><path d="M195 128v66M450 128v66M705 128v66" /></g>
+  <!-- esteira -->
+  <rect x="20" y="214" width="860" height="22" rx="11" fill="#1a2433" stroke="#2a3647" />
+  <g fill="#2a3647">{[40, 110, 180, 250, 320, 390, 460, 530, 600, 670, 740, 810].map((x) => <circle cx={x} cy="225" r="5" />)}</g>
+  <!-- frascos andando -->
+  <g class="esteira">
+    {frascos.map((i) => <use href="#fr" x={30 + i * 100} y="150" width="40" height="60" />)}
+    {frascos.map((i) => <use href="#fr" x={930 + i * 100} y="150" width="40" height="60" />)}
+  </g>
+</svg>
+
+<style>
+  .linha { width: 100%; height: auto; display: block; overflow: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    .esteira { animation: andar 14s linear infinite; }
+  }
+  @keyframes andar { to { transform: translateX(-1000px); } }
+</style>

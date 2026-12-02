@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Leitura from '../components/Leitura.astro';
+import Frasco from '../components/Frasco.astro';
+import Historias from '../components/Historias.astro';
+import Aparelho from '../components/Aparelho.astro';
+import PainelMarca from '../components/PainelMarca.astro';
+import { publicos } from '../data/publicos';
+
+const problema = [
+  { icone: 'perfil', titulo: 'Quem dirige', texto: 'Óleo falso pode custar um motor, e a diferença costuma aparecer meses depois.' },
+  { icone: 'fabrica', titulo: 'A marca', texto: 'Perde venda e reputação por um produto que nunca saiu da sua fábrica.' },
+  { icone: 'oficina', titulo: 'A oficina', texto: 'Responde pelo serviço sem ter como saber o que havia dentro do frasco.' },
+  { icone: 'usuarios', titulo: 'Quem joga limpo', texto: 'Concorre com quem falsifica e vende mais barato.' },
+];
+const passos = [
+  { icone: 'qr', titulo: 'Etapa 1: reconhecer o produto', texto: 'O app identifica o lote e o frasco.' },
+  { icone: 'lacre-rompido', titulo: 'Etapa 2: a confirmação final', texto: 'Acontece quando o frasco é aberto e prova a abertura.' },
+  { icone: 'genuino', titulo: 'Resultado com próximo passo', texto: 'O app fecha a verificação e diz o que fazer, sem rodeio.' },
+];
+---
+<Base
+  titulo="Spectrify: autenticação de lubrificantes por QR Code"
+  descricao="Verificação em duas etapas em cada frasco. Descubra quem, onde e quando abriu o lacre do seu óleo."
+  caminho="/"
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Spectrify · Autenticação de lubrificantes</span>
+        <h1>Saber quem, onde e quando abriu o lacre do seu produto, não tem preço.</h1>
+        <p class="lead">Cada frasco de óleo passa por uma verificação em duas etapas. Com o celular, você confirma se o produto é genuíno, e fica registrado quando e onde ele foi aberto.</p>
+        <p class="acoes">
+          <a class="btn" href="/como-funciona/">Ver como funciona <Icon nome="avancar" tamanho={20} /></a>
+          <a class="btn ghost" href="/o-problema/">Entender o problema</a>
+        </p>
+      </div>
+      <Leitura />
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow reveal">O mercado de lubrificantes</span>
+      <h2 class="reveal">Um frasco falso parece igual ao verdadeiro.</h2>
+      <div class="faixa">
+        <div class="stats">
+          <article class="reveal"><p class="grande">+1 bi</p><p>de litros de lubrificantes por ano no Brasil.</p></article>
+          <article class="reveal"><p class="grande">7% a 10%</p><p>é a estimativa do setor para o óleo de motor fraudado.</p></article>
+        </div>
+        <div class="par reveal" aria-hidden="true">
+          <Frasco estado="nenhum" tamanho={96} />
+          <Frasco estado="suspeito" tamanho={96} />
+        </div>
+      </div>
+      <p class="reveal nota">Não existe número oficial: esta é a estimativa citada por entidades do setor.</p>
+      <div class="grid">
+        {problema.map((p) => (
+          <article class="card reveal">
+            <span class="ico"><Icon nome={p.icone} tamanho={28} /></span>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </article>
+        ))}
+      </div>
+      <p class="reveal"><a href="/o-problema/">Entenda como a fraude acontece e quem perde com ela →</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow reveal">A ideia</span>
+      <h2 class="reveal">Duas etapas que só funcionam juntas.</h2>
+      <p class="lead reveal">Uma etapa sozinha pode ser burlada. As duas, em sequência, deixam rastro: quem abriu, onde e quando.</p>
+      <ol class="passos">
+        {passos.map((p, i) => (
+          <li class="reveal">
+            <span class="num">0{i + 1}</span>
+            <span class="ico"><Icon nome={p.icone} tamanho={32} /></span>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="reveal"><a href="/como-funciona/">Veja o passo a passo e o que cada resultado significa →</a></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap pratica">
+      <div class="tela reveal">
+        <Aparelho tipo="notebook" legenda="Painel da marca, com dados fictícios.">
+          <PainelMarca uid="hm" />
+        </Aparelho>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Na prática</span>
+        <h2>Cada leitura vira informação para a marca.</h2>
+        <p class="lead">Onde os frascos são lidos, quando e com que resultado, em um painel que aponta o que merece atenção e recomenda o que fazer.</p>
+        <p><a class="btn" href="/na-pratica/">Ver a solução na prática</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow chamada">
+      <span class="eyebrow reveal">Por que existimos</span>
+      <h2 class="reveal">Devolver a confiança ao que vai dentro do motor.</h2>
+      <p class="lead reveal" style="margin-inline:auto">Para quem entrega encomendas, a van é o salário. Para uma família, o carro é o caminho da escola. A gente acredita que quem confia merece poder conferir.</p>
+      <p class="reveal"><a class="btn ghost" href="/sobre/">Conheça o propósito, a missão e a visão</a></p>
+    </div>
+  </section>
+
+  <Historias limite={3} titulo="Três histórias que o frasco conta." />
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow reveal">Para quem é</span>
+      <h2 class="reveal">Uma cadeia inteira que ganha.</h2>
+      <div class="grid">
+        {publicos.map((p) => (
+          <a class="card reveal link" href={`/${p.slug}/`}>
+            <span class="ico"><Icon nome={p.icone} tamanho={28} /></span>
+            <h3>{p.rotulo}</h3>
+            <p>{p.resumo}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="narrow chamada">
+      <h2 class="reveal">Vamos conversar?</h2>
+      <p class="lead reveal" style="margin-inline:auto">Marca, envasadora, oficina, investidor ou imprensa: a resposta vem de uma pessoa.</p>
+      <p class="reveal"><a class="btn" href="/contato/">Entrar em contato</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 8vw, 6rem); overflow: clip; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; }
+  .hero-grid { display: grid; gap: 2rem; align-items: center; grid-template-columns: 1.15fr 1fr; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .faixa { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; margin-top: 1.5rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 2rem 3rem; }
+  .stats p { margin: 0; color: var(--ink-muted); max-width: 16rem; }
+  .stats .grande { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700; color: var(--espectro-ink); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.25rem; }
+  .par { display: flex; gap: 1rem; align-items: flex-end; }
+  .par :global(.frasco:nth-child(2)) { transform: rotate(6deg); }
+  .nota { color: var(--ink-muted); font-size: 0.9rem; margin: 1rem 0 2rem; }
+  .ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1rem; color: var(--espectro-ink); background: color-mix(in srgb, var(--espectro) 14%, transparent); }
+  .card h3 { margin-bottom: 0.4rem; }
+  .link { text-decoration: none; color: inherit; display: block; }
+  .passos { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .passos li { border-top: 2px solid var(--espectro); padding-top: 1rem; }
+  .passos p { color: var(--ink-muted); margin: 0; }
+  .num { display: block; font: 500 0.9rem var(--mono); color: var(--espectro-ink); margin-bottom: 0.75rem; }
+  .pratica { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1.5fr 1fr; }
+  .chamada { text-align: center; }
+  @media (max-width: 900px) { .pratica { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } }
+</style>

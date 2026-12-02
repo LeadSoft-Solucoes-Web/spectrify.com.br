@@ -1,0 +1,53 @@
+---
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="wrap grade">
+    <div class="marca">
+      <img src="/brand/horizontal-cor-escuro.svg" alt="Spectrify" height="32" width="140" loading="lazy" class="logo-escuro" />
+      <img src="/brand/horizontal-cor-claro.svg" alt="Spectrify" height="32" width="140" loading="lazy" class="logo-claro" />
+      <p class="nota">Autenticação de lubrificantes por QR Code.</p>
+    </div>
+
+    <nav aria-label="Páginas do site" class="paginas">
+      <a href="/">Início</a>
+      <a href="/o-problema/">O problema</a>
+      <a href="/como-funciona/">Como funciona</a>
+      <a href="/na-pratica/">Na prática</a>
+      <a href="/para-quem/">Para quem</a>
+      <a href="/sobre/">Sobre</a>
+      <a href="/contato/">Contato</a>
+    </nav>
+
+    <nav aria-label="Ecossistema" class="links">
+      <a href="https://leadsoft.inf.br" target="_blank" rel="noopener">LeadSoft<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href="https://lucasrtavares.com.br" target="_blank" rel="noopener">Lucas R Tavares<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href="https://www.linkedin.com/in/lucasrtavares/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (abre em nova aba)</span></a>
+      <a href="https://github.com/leadsoftlucas" target="_blank" rel="noopener">GitHub<span class="sr-only"> (abre em nova aba)</span></a>
+    </nav>
+
+    <p class="legal">
+      Spectrify é uma plataforma da <a href="https://leadsoft.inf.br" target="_blank" rel="noopener">LeadSoft</a>,
+      uma marca Lambda Tech · LUCAS R TAVARES TECH LTDA · CNPJ 31.706.323/0001-29 · Curitiba/PR, Brasil.
+      Projeto idealizado e arquitetado por <a href="https://lucasrtavares.com.br" target="_blank" rel="noopener">Lucas R Tavares</a>.
+    </p>
+    <p class="legal">
+      <a href="mailto:juntos@spectrify.com.br">juntos@spectrify.com.br</a> · © {ano} Spectrify
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape { border-top: 1px solid var(--line); padding-block: 3rem; background: var(--surface-100); font-size: 0.95rem; }
+  .grade { display: grid; gap: 1.5rem 3rem; grid-template-columns: 1.4fr 1fr 1fr; }
+  .nota { color: var(--ink-muted); margin: 0.75rem 0 0; }
+  nav { display: flex; flex-direction: column; gap: 0.5rem; }
+  nav a { color: var(--ink); text-decoration: none; padding-block: 0.25rem; }
+  nav a:hover { color: var(--espectro-ink); text-decoration: underline; }
+  .legal { grid-column: 1 / -1; color: var(--ink-muted); font-size: 0.85rem; margin: 0; }
+  .legal a { color: var(--ink-muted); }
+  .logo-claro { display: none; }
+  :global(:root[data-theme='light']) .logo-claro { display: block; }
+  :global(:root[data-theme='light']) .logo-escuro { display: none; }
+  @media (max-width: 700px) { .grade { grid-template-columns: 1fr; } }
+</style>

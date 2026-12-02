@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { publicos } from '../data/publicos';
+---
+<Base
+  titulo="Para quem é a Spectrify"
+  descricao="Marcas, envasadoras, oficinas, produtores de selo e quem dirige: veja o que a Spectrify muda para cada pessoa da cadeia do lubrificante."
+  caminho="/para-quem/"
+  og="/og/para-quem.png"
+>
+  <section>
+    <div class="narrow">
+      <span class="eyebrow">Para quem é</span>
+      <h1>Uma cadeia inteira que ganha quando o produto honesto é reconhecido.</h1>
+      <p class="lead">Do fabricante ao motorista, cada pessoa tem uma dor diferente e um benefício diferente. Escolha o seu lugar na história.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="grid">
+        {publicos.map((p) => (
+          <a class="card reveal link" href={`/${p.slug}/`}>
+            <span class="ico"><Icon nome={p.icone} tamanho={28} /></span>
+            <h2>{p.rotulo}</h2>
+            <p>{p.resumo}</p>
+            <span class="seta">Ver o que muda <Icon nome="avancar" tamanho={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .link { text-decoration: none; color: inherit; display: block; }
+  .link h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1rem; color: var(--espectro-ink); background: color-mix(in srgb, var(--espectro) 14%, transparent); }
+  .seta { display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 1rem; color: var(--onda); font-weight: 600; }
+</style>

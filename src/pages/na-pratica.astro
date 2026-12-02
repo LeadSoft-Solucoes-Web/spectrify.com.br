@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Aparelho from '../components/Aparelho.astro';
+import PainelMarca from '../components/PainelMarca.astro';
+import PainelLote from '../components/PainelLote.astro';
+import Linha from '../components/Linha.astro';
+import Leitura from '../components/Leitura.astro';
+import Pessoa from '../components/Pessoa.astro';
+
+const linha = [
+  { icone: 'lote', titulo: 'Antes da linha, o lote nasce no sistema', texto: 'A fábrica cria o lote, escolhe o selo e assume o compromisso de não misturar. Tudo acontece antes de ligar a esteira.' },
+  { icone: 'impressora', titulo: 'Na linha, cada frasco ganha uma identidade', texto: 'Os códigos chegam prontos. Ninguém digita nada enquanto os frascos passam.' },
+  { icone: 'relatorio', titulo: 'No fim do lote, a conferência', texto: 'Selos usados, frascos marcados e quantidade declarada com nota fiscal precisam bater. Se não baterem, a diferença é explicada e aprovada.' },
+  { icone: 'certificado', titulo: 'Depois, liberação e acompanhamento', texto: 'O lote só é liberado quando tudo confere. A partir daí, cada leitura passa a aparecer para a marca.' },
+];
+---
+<Base
+  titulo="A Spectrify na prática"
+  descricao="Veja como a solução se materializa: a linha de envase, a tela do lote, o app na oficina e o painel da marca com mapa de calor das leituras."
+  caminho="/na-pratica/"
+  og="/og/na-pratica.png"
+>
+  <section class="topo">
+    <div class="narrow">
+      <span class="eyebrow">Na prática</span>
+      <h1>Da linha de envase à tela da marca.</h1>
+      <p class="lead">Uma ideia só vale se funciona no chão de fábrica, na oficina e na mesa de quem decide. Veja como cada pedaço aparece para quem o usa.</p>
+      <p class="aviso">As telas abaixo são ilustrações com dados fictícios.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow reveal">Chão de fábrica</span>
+      <h2 class="reveal">Uma linha de envase não pode parar.</h2>
+      <p class="lead reveal">Por isso a Spectrify trabalha antes e depois da esteira e deixa o meio em paz.</p>
+      <div class="reveal moldura"><Linha /></div>
+      <ol class="passos">
+        {linha.map((p, i) => (
+          <li class="reveal">
+            <span class="num">0{i + 1}</span>
+            <span class="ico"><Icon nome={p.icone} tamanho={28} /></span>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap cena">
+      <div class="pessoa reveal">
+        <Pessoa estilo="bone" roupa="#0b8a62" cabelo="#16336f" pele="#c68a5e" tamanho={130} descricao="Josias, operador de linha (personagem fictício)" />
+        <blockquote>“Se pedir mais de três toques, eu não faço.”</blockquote>
+        <p><strong>Josias</strong> · operador de linha<br /><small>Personagem fictício</small></p>
+      </div>
+      <div class="tela reveal">
+        <Aparelho tipo="notebook" legenda="Tela do lote na envasadora: etapas e conferência. Dados fictícios.">
+          <PainelLote />
+        </Aparelho>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap cena inversa">
+      <div class="tela reveal"><Leitura /></div>
+      <div class="pessoa reveal">
+        <Pessoa estilo="curto" roupa="#16336f" cabelo="#1b1410" pele="#8d5a3b" tamanho={130} descricao="Dudu, técnico lubrificador (personagem fictício)" />
+        <span class="eyebrow">Na oficina</span>
+        <h2>Rápido o bastante para caber na troca.</h2>
+        <p>Com mãos sujas, pouca luz e sinal fraco, a leitura precisa ser simples. Se o sinal cair, ela fica salva e segue quando voltar.</p>
+        <blockquote>“Se o scan travar, o cliente vai embora.”</blockquote>
+        <p><strong>Dudu</strong> · técnico lubrificador<br /><small>Personagem fictício</small></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow reveal">Na mesa da marca</span>
+      <h2 class="reveal">Onde e quando os frascos são lidos.</h2>
+      <div class="cena marca">
+        <div class="tela reveal">
+          <Aparelho tipo="notebook" legenda="Painel da marca: indicadores, mapa de calor, leituras no tempo e alertas. Dados fictícios.">
+            <PainelMarca uid="np" />
+          </Aparelho>
+        </div>
+        <div class="pessoa reveal">
+          <Pessoa estilo="longo" roupa="#6c93ff" cabelo="#3a1f14" pele="#e8b48a" tamanho={130} descricao="Renata, diretora de marketing de uma marca (personagem fictício)" />
+          <ul class="lista">
+            <li>Mapa de calor das leituras por região, produto, lote e período.</li>
+            <li>Alertas que chegam com evidência e recomendação.</li>
+            <li>A decisão continua sendo da marca.</li>
+          </ul>
+          <blockquote>“Não me traga dado, me traga uma decisão que eu consiga defender na diretoria.”</blockquote>
+          <p><strong>Renata</strong> · diretora de marketing<br /><small>Personagem fictício</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="narrow chamada">
+      <h2 class="reveal">Quer ver isso funcionando para a sua operação?</h2>
+      <p class="lead reveal" style="margin-inline:auto">A plataforma está em construção e quer ouvir quem vive esse problema.</p>
+      <p class="reveal"><a class="btn" href="/contato/">Falar com a equipe</a> <a class="btn ghost" href="/para-quem/">Ver o que muda para cada público</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .topo { padding-block: clamp(2.5rem, 8vw, 5rem); }
+  .aviso { color: var(--ink-muted); font-size: 0.9rem; }
+  .moldura { background: var(--surface-000); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem; margin-top: 2rem; overflow: hidden; }
+  .passos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .passos li { border-top: 2px solid var(--espectro); padding-top: 1rem; }
+  .passos h3 { font-size: 1.15rem; }
+  .passos p { color: var(--ink-muted); margin: 0; font-size: 1rem; }
+  .num { display: block; font: 500 0.9rem var(--mono); color: var(--espectro-ink); margin-bottom: 0.75rem; }
+  .ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1rem; color: var(--espectro-ink); background: color-mix(in srgb, var(--espectro) 14%, transparent); }
+  .cena { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1fr 1.6fr; }
+  .cena.inversa { grid-template-columns: 1fr 1.2fr; }
+  .cena.marca { grid-template-columns: 1.6fr 1fr; margin-top: 2rem; }
+  .pessoa blockquote { margin: 1rem 0 0.5rem; font-size: 1.2rem; font-weight: 500; line-height: 1.4; }
+  .pessoa p { color: var(--ink-muted); margin: 0.25rem 0; }
+  .pessoa small { color: var(--ink-muted); }
+  .lista { padding-left: 1.2rem; margin: 1rem 0; display: grid; gap: 0.6rem; }
+  .lista li::marker { color: var(--espectro-ink); }
+  .chamada { text-align: center; }
+  .chamada .btn { margin: 0.25rem; }
+  @media (max-width: 900px) { .cena, .cena.inversa, .cena.marca { grid-template-columns: 1fr; } }
+</style>

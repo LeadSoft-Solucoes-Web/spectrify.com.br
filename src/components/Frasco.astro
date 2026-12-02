@@ -1,0 +1,50 @@
+---
+// Frasco de lubrificante automotivo (1 L) ilustrativo, com marca fictícia.
+// Formato do ícone da marca: gargalo no canto, ombro em diagonal, alça vazada e janela de nível.
+// `estado` põe o selo de resultado no canto inferior.
+interface Props { estado?: 'genuino' | 'atencao' | 'suspeito' | 'fraude' | 'nenhum'; descricao?: string; tamanho?: number; }
+const { estado = 'nenhum', descricao = 'Frasco de lubrificante automotivo', tamanho = 150 } = Astro.props;
+const cores = { genuino: '#0b8a62', atencao: '#f2b01e', suspeito: '#e06a1f', fraude: '#d3263c', nenhum: 'none' } as const;
+const cor = cores[estado];
+---
+<svg class="frasco" viewBox="0 0 130 200" width={tamanho} height={tamanho * 200 / 130} role="img" aria-label={descricao} focusable="false">
+  <!-- tampa com estrias e anel de lacre -->
+  <rect x="12" y="6" width="40" height="22" rx="4" fill="#f2b01e" />
+  <g stroke="#b97d00" stroke-width="1.5" stroke-linecap="round">
+    <path d="M20 11v12M26 11v12M32 11v12M38 11v12M44 11v12" />
+  </g>
+  <rect x="14" y="28" width="36" height="6" rx="1.5" fill="#d99a10" />
+  <rect x="17" y="34" width="30" height="18" fill="#1b3f8f" stroke="#0b1f4d" stroke-width="2.5" />
+  <!-- corpo com alça vazada -->
+  <path fill-rule="evenodd" fill="#1b3f8f" stroke="#0b1f4d" stroke-width="2.5" stroke-linejoin="round"
+        d="M16 192 Q8 192 8 184 V54 Q8 48 14 48 H50 Q54 48 58 51 L108 86 Q112 89 112 94 V184 Q112 192 104 192 Z
+           M78 82 H98 Q102 82 102 88 V110 Q102 116 96 116 H84 Q78 116 78 110 Z" />
+  <!-- reflexo do ombro -->
+  <path d="M14 54 H50 L60 60" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round" />
+  <!-- janela de nível do óleo -->
+  <rect x="94" y="126" width="12" height="58" rx="3" fill="#0a1019" fill-opacity="0.55" />
+  <rect x="94" y="142" width="12" height="42" rx="3" fill="#f2b01e" fill-opacity="0.85" />
+  <!-- rótulo -->
+  <rect x="14" y="100" width="72" height="84" rx="4" fill="#f4f6f9" />
+  <rect x="14" y="100" width="72" height="17" rx="4" fill="#d3263c" />
+  <text x="50" y="112" text-anchor="middle" font-family="Archivo Variable, Segoe UI, sans-serif" font-size="7" font-weight="700" fill="#fff" letter-spacing="0.4">MARCA EXEMPLO</text>
+  <text x="50" y="140" text-anchor="middle" font-family="Archivo Variable, Segoe UI, sans-serif" font-size="21" font-weight="800" fill="#0d1726">5W-30</text>
+  <text x="50" y="150" text-anchor="middle" font-family="Archivo Variable, Segoe UI, sans-serif" font-size="6" font-weight="600" fill="#4a5869" letter-spacing="0.4">SINTÉTICO · 1 LITRO</text>
+  <!-- QR minúsculo -->
+  <g fill="#0d1726" shape-rendering="crispEdges" transform="translate(40 156)">
+    <rect width="7" height="7" /><rect x="13" width="7" height="7" /><rect y="13" width="7" height="7" />
+    <rect x="9" y="1" width="2" height="2" /><rect x="9" y="9" width="3" height="2" /><rect x="14" y="10" width="2" height="2" /><rect x="9" y="15" width="4" height="2" /><rect x="15" y="15" width="5" height="5" />
+  </g>
+  {estado !== 'nenhum' && (
+    <g transform="translate(104 176)">
+      {estado === 'genuino' && <><circle r="17" fill={cor} stroke="#0a1019" stroke-width="2" /><path d="M-8 1l5 5 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></>}
+      {estado === 'atencao' && <><path d="M0 -18L19 15H-19z" fill={cor} stroke="#0a1019" stroke-width="2" stroke-linejoin="round" /><path d="M0 -7v10M0 8v.5" stroke="#0d1726" stroke-width="3.5" stroke-linecap="round" /></>}
+      {estado === 'suspeito' && <><path d="M0 -19L19 0 0 19-19 0z" fill={cor} stroke="#0a1019" stroke-width="2" stroke-linejoin="round" /><path d="M-4 -5a4 4 0 118 0c0 3-4 3-4 6M0 9v.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" /></>}
+      {estado === 'fraude' && <><path d="M-8 -18h16l11 11v14l-11 11h-16l-11 -11v-14z" fill={cor} stroke="#0a1019" stroke-width="2" stroke-linejoin="round" /><path d="M-7 -7l14 14M7 -7l-14 14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" /></>}
+    </g>
+  )}
+</svg>
+
+<style>
+  .frasco { display: block; height: auto; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.3)); overflow: visible; }
+</style>

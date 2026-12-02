@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Frasco from '../components/Frasco.astro';
+import Historias from '../components/Historias.astro';
+
+const formas = [
+  { icone: 'lacre-rompido', titulo: 'Adulteração', texto: 'O óleo dentro do frasco não é o que a embalagem promete: foi misturado, diluído ou trocado por um produto de qualidade inferior.' },
+  { icone: 'frasco', titulo: 'Embalagem reaproveitada', texto: 'Frascos originais, já usados, são reenchidos e voltam a circular. Por fora, parecem novos.' },
+  { icone: 'qr', titulo: 'Falsificação de embalagem', texto: 'Rótulo, tampa e até código são copiados para que o produto falso passe pelo original.' },
+  { icone: 'garagem', titulo: 'Roubo e desvio de carga', texto: 'Mercadoria que sai da fábrica e não chega ao destino reaparece no mercado sem passar pelo caminho legítimo.' },
+  { icone: 'fabrica', titulo: 'Produção clandestina', texto: 'Fábricas sem registro, sem controle de qualidade e sem nome a zelar produzem e vendem sem prestar contas a ninguém.' },
+];
+const perdas = [
+  { icone: 'perfil', titulo: 'Quem dirige', texto: 'Paga por um óleo e leva outro. O dano ao motor costuma aparecer meses depois, quando já é tarde para provar de onde veio.' },
+  { icone: 'oficina', titulo: 'A oficina', texto: 'Responde pelo serviço diante do cliente, sem ter como saber o que havia dentro do frasco.' },
+  { icone: 'fabrica', titulo: 'A marca', texto: 'Perde venda e reputação por um produto que nunca saiu da sua fábrica. Quem usou o falso conclui que o original é ruim.' },
+  { icone: 'usuarios', titulo: 'Quem joga limpo', texto: 'Distribuidores, envasadoras e revendedores honestos concorrem com quem falsifica e vende mais barato.' },
+];
+const cuidados = [
+  'Compre em lugares conhecidos e que ofereçam nota fiscal.',
+  'Desconfie de preço muito abaixo do praticado no mercado.',
+  'Confira se a embalagem e a tampa estão íntegras, sem avarias ou sinais de abertura.',
+  'Guarde a nota fiscal e a embalagem até ter certeza de que está tudo certo.',
+  'Se algo parecer estranho, não use o produto e denuncie. A ANP recebe denúncias sobre qualidade de combustíveis e lubrificantes.',
+];
+---
+<Base
+  titulo="O problema do óleo lubrificante falsificado"
+  descricao="Entre a fábrica e o motor, muita coisa pode dar errado. Veja como a fraude de lubrificantes acontece, quem perde com ela e o que já é feito para combatê-la."
+  caminho="/o-problema/"
+  og="/og/o-problema.png"
+>
+  <section class="topo">
+    <div class="wrap duas-col">
+      <div>
+        <span class="eyebrow">O problema</span>
+        <h1>Entre a fábrica e o motor, muita coisa pode dar errado.</h1>
+        <p class="lead">O Brasil consome mais de um bilhão de litros de lubrificantes por ano. Uma parte desse óleo não é o que a embalagem diz que é.</p>
+      </div>
+      <div class="par" aria-hidden="true">
+        <Frasco estado="nenhum" tamanho={120} />
+        <Frasco estado="nenhum" tamanho={120} />
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow reveal">Os números, com honestidade</span>
+      <h2 class="reveal">Ninguém sabe o tamanho exato. Por isso a prova importa.</h2>
+      <div class="numeros">
+        <article class="num-card reveal">
+          <p class="grande">7% a 10%</p>
+          <p>É a estimativa do setor para a parcela do óleo de motor vendido no Brasil que é fraudada.</p>
+        </article>
+        <article class="num-card reveal">
+          <p class="grande">+1 bilhão</p>
+          <p>de litros de lubrificantes circulam por ano no país. Uma pequena fração fraudada já representa muito dinheiro e muito motor.</p>
+        </article>
+        <article class="num-card reveal">
+          <p class="grande">0</p>
+          <p>fontes oficiais com o número exato. Dizemos isso de propósito: não existe medição oficial, só estimativas do setor.</p>
+        </article>
+      </div>
+      <p class="reveal nota">A faixa de 7% a 10% é a estimativa citada por entidades do setor de lubrificantes. A ANP monitora a qualidade do produto e publica boletins com amostras fora do padrão.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow reveal">Como acontece</span>
+      <h2 class="reveal">A fraude tem várias caras.</h2>
+      <div class="grid formas">
+        {formas.map((f) => (
+          <article class="card reveal">
+            <span class="ico"><Icon nome={f.icone} tamanho={28} /></span>
+            <h3>{f.titulo}</h3>
+            <p>{f.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="eyebrow reveal">Quem perde</span>
+      <h2 class="reveal">A conta chega para toda a cadeia.</h2>
+      <div class="grid">
+        {perdas.map((f) => (
+          <article class="card reveal">
+            <span class="ico"><Icon nome={f.icone} tamanho={28} /></span>
+            <h3>{f.titulo}</h3>
+            <p>{f.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      <span class="eyebrow reveal">Por que é tão difícil perceber</span>
+      <h2 class="reveal">O óleo falso não tem cara de falso.</h2>
+      <p class="reveal">Do lado de fora, o frasco adulterado costuma ser idêntico ao verdadeiro. Dentro do motor, o óleo escorre igual. A diferença aparece em laboratório, ou meses depois, no desgaste e na falha.</p>
+      <p class="reveal">Quando o problema é descoberto, a embalagem já foi para o lixo e ninguém consegue dizer onde, quando e por quem o produto foi aberto. Sem esse rastro, cada elo da cadeia aponta para outro.</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap duas">
+      <div class="reveal">
+        <span class="eyebrow">O que já se faz</span>
+        <h2>O setor não está parado.</h2>
+        <ul class="lista">
+          <li>A ANP monitora a qualidade dos lubrificantes e fiscaliza o mercado.</li>
+          <li>Entidades do setor mantêm programas contra o produto clandestino e falsificado, como o Juntos pela Qualidade.</li>
+          <li>Marcas investem em embalagens e selos de segurança.</li>
+        </ul>
+        <p>Falta uma coisa: uma prova no nível de cada frasco, que qualquer pessoa consiga conferir e que deixe rastro. É aí que a Spectrify entra.</p>
+      </div>
+      <div class="reveal cuidados">
+        <span class="eyebrow">Enquanto isso</span>
+        <h2>Cuidados para quem compra.</h2>
+        <ul class="lista check">
+          {cuidados.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Historias limite={5} titulo="Como a Spectrify responde, na prática." />
+
+  <section>
+    <div class="narrow chamada">
+      <h2 class="reveal">Saber quem, onde e quando abriu o lacre não tem preço.</h2>
+      <p class="reveal"><a class="btn" href="/como-funciona/">Ver como funciona</a> <a class="btn ghost" href="/para-quem/">Ver o que muda para cada público</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .topo { padding-block: clamp(2.5rem, 8vw, 5rem); overflow: clip; }
+  .duas-col { display: grid; gap: 2rem; grid-template-columns: 1.4fr 1fr; align-items: center; }
+  .par { display: flex; gap: 1rem; justify-content: center; align-items: flex-end; }
+  .par :global(.frasco:nth-child(2)) { transform: translateY(14px) rotate(6deg); }
+  .numeros { display: grid; gap: 1.25rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .num-card { background: var(--surface-000); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; }
+  .num-card p { margin: 0; color: var(--ink-muted); }
+  .num-card .grande { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 700; color: var(--espectro-ink); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem; }
+  .nota { color: var(--ink-muted); font-size: 0.95rem; margin-top: 1.5rem; }
+  .ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1rem; color: var(--espectro-ink); background: color-mix(in srgb, var(--espectro) 14%, transparent); }
+  .formas { margin-top: 2rem; }
+  .duas { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  .lista { padding-left: 1.2rem; margin: 0 0 1rem; display: grid; gap: 0.75rem; }
+  .check li::marker { color: var(--genuino); }
+  .chamada { text-align: center; }
+  .chamada .btn { margin: 0.25rem; }
+  @media (max-width: 800px) { .duas-col { grid-template-columns: 1fr; } .par { justify-content: flex-start; } }
+</style>

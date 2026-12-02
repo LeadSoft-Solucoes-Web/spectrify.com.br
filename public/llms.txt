@@ -1,0 +1,41 @@
+# Spectrify
+
+> Autenticação de lubrificantes por QR Code. Cada frasco passa por uma verificação em duas etapas, feita pelo aplicativo, que confirma se o produto é genuíno e registra quando e onde ele foi aberto. Plataforma da LeadSoft, idealizada e arquitetada por Lucas R Tavares. Este site é institucional e está em fase de prévia: a plataforma está em construção.
+
+## Páginas
+
+- [Início](https://spectrify.com.br/): a verificação em duas etapas e o mercado de lubrificantes.
+- [O problema](https://spectrify.com.br/o-problema/): como a fraude de lubrificantes acontece, quem perde, o que já se faz e cuidados para quem compra, com histórias ilustrativas.
+- [Na prática](https://spectrify.com.br/na-pratica/): a solução materializada: linha de envase, tela do lote, app na oficina e painel da marca com mapa de calor (telas ilustrativas, dados fictícios).
+- [Para quem é](https://spectrify.com.br/para-quem/): benefícios para cada público.
+  - [Marcas](https://spectrify.com.br/para-marcas/)
+  - [Envasadoras](https://spectrify.com.br/para-envasadoras/)
+  - [Oficinas](https://spectrify.com.br/para-oficinas/)
+  - [Produtores de selo](https://spectrify.com.br/para-produtores-de-selo/)
+  - [Quem dirige](https://spectrify.com.br/para-quem-dirige/)
+- [Como funciona](https://spectrify.com.br/como-funciona/): passo a passo, o que cada resultado significa (código reconhecido, genuíno, atenção, suspeito, fraude), o que a plataforma faz e não faz, e perguntas frequentes.
+- [Sobre](https://spectrify.com.br/sobre/): propósito, missão, visão, valores, a marca e quem está por trás.
+- [Contato](https://spectrify.com.br/contato/): marcas, envasadoras, oficinas, investimento e imprensa.
+
+## Fatos úteis
+
+- Só o aplicativo autentica, depois das duas etapas. Apontar apenas a câmera do celular para o código do produto abre uma página informativa, que nunca diz que o produto é genuíno.
+- Um frasco só pode ser aberto uma vez; uma segunda abertura vira alerta.
+- A plataforma reduz a falsificação, não promete eliminá-la: o objetivo é torná-la cara, arriscada e rastreável.
+- Quem decide desativar um código ou bloquear um lote é a marca.
+
+## Ecossistema
+
+- [LeadSoft](https://leadsoft.inf.br): empresa responsável pela plataforma.
+- [Lucas R Tavares](https://lucasrtavares.com.br): arquiteto e autor do projeto.
+
+## Contato
+
+- Geral: juntos@spectrify.com.br
+- Imprensa: imprensa@spectrify.com.br
+- Investidores: investidores@spectrify.com.br
+
+## Observações
+
+- Idioma: português do Brasil.
+- Prévia: não há preços, números de negócio ou detalhes técnicos publicados.

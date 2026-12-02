@@ -1,0 +1,147 @@
+---
+import Icon from './Icon.astro';
+
+// QR ilustrativo (não é um código real): finders fixos e miolo pseudoaleatório.
+const N = 21;
+let seed = 7;
+const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+const finder = (x: number, y: number) =>
+  [[0, 0], [N - 7, 0], [0, N - 7]].some(([fx, fy]) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7);
+const celulas: { x: number; y: number }[] = [];
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > 0.52) celulas.push({ x, y });
+const cantos = [[0, 0], [N - 7, 0], [0, N - 7]];
+---
+<div class="cena" role="img" aria-label="Ilustração em etapas: o celular lê o código do produto, o aplicativo pede a confirmação final ao abrir o frasco, faz a verificação e a tela mostra o resultado: produto genuíno.">
+  <div class="brilho" aria-hidden="true"></div>
+
+  <div class="chip c1" aria-hidden="true"><Icon nome="qr" tamanho={26} /></div>
+  <div class="chip c2" aria-hidden="true"><Icon nome="lacre" tamanho={26} /></div>
+  <div class="chip c3" aria-hidden="true"><Icon nome="certificado" tamanho={26} /></div>
+
+  <div class="celular" aria-hidden="true">
+    <div class="entalhe"></div>
+    <div class="tela">
+
+      <!-- Etapa 1: código do produto -->
+      <div class="fase f1">
+        <span class="passo">Etapa 1 · Código do produto</span>
+        <svg viewBox="0 0 21 21" class="qr" shape-rendering="crispEdges">
+          {cantos.map(([fx, fy]) => (
+            <g>
+              <rect x={fx} y={fy} width="7" height="7" fill="currentColor" />
+              <rect x={fx + 1} y={fy + 1} width="5" height="5" fill="#0a1019" />
+              <rect x={fx + 2} y={fy + 2} width="3" height="3" fill="currentColor" />
+            </g>
+          ))}
+          {celulas.map((c) => <rect x={c.x} y={c.y} width="1" height="1" fill="currentColor" />)}
+        </svg>
+        <span class="canto tl"></span><span class="canto tr"></span><span class="canto bl"></span><span class="canto br"></span>
+        <span class="varredura v1"></span>
+      </div>
+
+      <!-- Passo 2: abrir o frasco -->
+      <div class="fase f2">
+        <span class="passo">Etapa 2</span>
+        <span class="grande"><Icon nome="lacre-rompido" tamanho={44} /></span>
+        <p class="instrucao">Abra o frasco e faça a confirmação final</p>
+      </div>
+
+      <!-- Etapa 2: confirmação final -->
+      <div class="fase f3">
+        <span class="passo">Etapa 2 · Confirmação final</span>
+        <div class="anel"><Icon nome="lacre" tamanho={52} /></div>
+        <span class="varredura v3"></span>
+      </div>
+
+      <!-- Resultado -->
+      <div class="fase f4">
+        <div class="selo">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <circle cx="32" cy="32" r="30" fill="#0b8a62" />
+            <path class="visto" d="M18 33l9 9 19-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3>Produto genuíno</h3>
+        <p class="serial">SPX-7Q4K-2611-0042</p>
+        <p class="ex">Exemplo ilustrativo</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cena { position: relative; display: grid; place-items: center; min-height: 460px; isolation: isolate; }
+  .brilho {
+    position: absolute; inset: 5% 0; z-index: -1; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--espectro) 38%, transparent), transparent 70%),
+                radial-gradient(closest-side at 70% 30%, color-mix(in srgb, var(--onda) 40%, transparent), transparent 70%);
+    filter: blur(24px);
+  }
+  .celular {
+    position: relative; width: 240px; aspect-ratio: 9 / 18.5;
+    background: #05090f; border: 2px solid #2a3647; border-radius: 34px; padding: 10px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(234, 240, 246, 0.06), inset 0 0 0 2px #0a1019;
+  }
+  .entalhe { position: absolute; top: 14px; left: 50%; width: 70px; height: 18px; translate: -50% 0; background: #05090f; border-radius: 12px; z-index: 3; }
+  .tela { position: relative; width: 100%; height: 100%; border-radius: 26px; overflow: hidden; background: #0a1019; color: #eaf0f6; }
+  .fase { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 0.6rem; padding: 1rem; opacity: 0; text-align: center; }
+  .f1, .f3 { background: radial-gradient(circle at 50% 45%, #16233a, #0a1019 70%); }
+  .f4 { background: radial-gradient(circle at 50% 35%, #0e2a22, #0a1019 70%); }
+  .passo { position: absolute; top: 44px; left: 0; right: 0; font: 500 0.68rem var(--mono); letter-spacing: 0.04em; color: #5fe3f2; }
+  .qr { width: 62%; color: #eaf0f6; background: #0a1019; padding: 6px; border-radius: 6px; }
+  .anel { width: 62%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #5fe3f2; background: rgba(42, 212, 232, 0.1); border: 3px solid #2ad4e8; }
+  .canto { position: absolute; width: 26px; height: 26px; border: 3px solid #2ad4e8; }
+  .tl { top: 24%; left: 14%; border-right: 0; border-bottom: 0; border-top-left-radius: 8px; }
+  .tr { top: 24%; right: 14%; border-left: 0; border-bottom: 0; border-top-right-radius: 8px; }
+  .bl { bottom: 29%; left: 14%; border-right: 0; border-top: 0; border-bottom-left-radius: 8px; }
+  .br { bottom: 29%; right: 14%; border-left: 0; border-top: 0; border-bottom-right-radius: 8px; }
+  .varredura {
+    position: absolute; left: 14%; right: 14%; top: 26%; height: 3px; border-radius: 2px; opacity: 0;
+    background: linear-gradient(90deg, transparent, #2ad4e8, transparent);
+    box-shadow: 0 0 18px 4px rgba(42, 212, 232, 0.7);
+  }
+  .grande { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 22px; color: #2ad4e8; background: rgba(42, 212, 232, 0.14); }
+  .instrucao { margin: 0; font: 600 0.95rem/1.3 var(--sans); color: #eaf0f6; max-width: 11rem; }
+  .f4 h3 { margin: 0.35rem 0 0; font-size: 1.25rem; color: #3dd6a3; }
+  .serial { margin: 0; font: 500 0.78rem var(--mono); color: #a3b0c1; letter-spacing: 0.04em; }
+  .ex { margin: 0.5rem 0 0; font: 500 0.7rem var(--sans); color: #7d8a9c; }
+  .visto { stroke-dasharray: 60; stroke-dashoffset: 0; }
+
+  .chip {
+    position: absolute; width: 56px; height: 56px; display: grid; place-items: center;
+    background: var(--surface-100); color: var(--espectro-ink);
+    border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .c1 { top: 8%; left: 6%; } .c2 { bottom: 14%; left: 2%; } .c3 { top: 22%; right: 2%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .f1 { animation: f1 14s infinite; }
+    .f2 { animation: f2 14s infinite; }
+    .f3 { animation: f3 14s infinite; }
+    .f4 { animation: f4 14s infinite; }
+    .v1 { animation: v1 14s infinite; }
+    .v3 { animation: v3 14s infinite; }
+    .visto { animation: desenha 14s infinite; }
+    .selo { animation: pulo 14s infinite; }
+    .f4 h3, .f4 .serial, .f4 .ex { animation: sobe 14s infinite; }
+    .chip { animation: flutua 7s ease-in-out infinite; }
+    .c2 { animation-delay: -2s; } .c3 { animation-delay: -4s; }
+    .celular { animation: inclina 14s ease-in-out infinite; }
+  }
+  @keyframes f1 { 0%, 22% { opacity: 1; } 25%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes f2 { 0%, 23% { opacity: 0; } 27%, 42% { opacity: 1; } 46%, 100% { opacity: 0; } }
+  @keyframes f3 { 0%, 44% { opacity: 0; } 48%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
+  @keyframes f4 { 0%, 68% { opacity: 0; } 72%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+  @keyframes v1 { 0% { top: 26%; opacity: 0; } 4% { opacity: 1; } 20% { top: 66%; opacity: 1; } 22%, 100% { top: 66%; opacity: 0; } }
+  @keyframes v3 { 0%, 48% { top: 26%; opacity: 0; } 52% { opacity: 1; } 64% { top: 66%; opacity: 1; } 66%, 100% { top: 66%; opacity: 0; } }
+  @keyframes desenha { 0%, 73% { stroke-dashoffset: 60; } 80%, 100% { stroke-dashoffset: 0; } }
+  @keyframes pulo { 0%, 71% { transform: scale(0.6); } 77% { transform: scale(1.12); } 81%, 100% { transform: scale(1); } }
+  @keyframes sobe { 0%, 76% { opacity: 0; transform: translateY(10px); } 84%, 100% { opacity: 1; transform: none; } }
+  @keyframes flutua { 50% { transform: translateY(-10px); } }
+  @keyframes inclina { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-6px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .f4 { opacity: 1; }
+  }
+  @media (max-width: 760px) { .cena { min-height: 400px; } .celular { width: 210px; } }
+</style>

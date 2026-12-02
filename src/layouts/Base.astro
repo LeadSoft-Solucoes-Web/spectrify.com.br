@@ -15,7 +15,7 @@ interface Props {
 const { titulo, descricao, caminho = '/', og = '/og/inicio.png', tipo = 'website', jsonLd = [] } = Astro.props;
 const site = 'https://spectrify.com.br';
 const url = new URL(caminho, site).href;
-const imagem = new URL(og, site).href;
+const imagem = `${new URL(og, site).href}?v=2`; // muda a versão para forçar a atualização do cache de redes sociais
 const tituloCompleto = caminho === '/' ? titulo : `${titulo} · Spectrify`;
 
 const organizacao = {

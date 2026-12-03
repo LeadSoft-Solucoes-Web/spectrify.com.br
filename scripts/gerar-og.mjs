@@ -10,6 +10,7 @@ const paginas = [
   { id: 'sobre', linhas: ['Sobre a Spectrify'], sub: 'Propósito, missão e visão' },
   { id: 'contato', linhas: ['Vamos conversar.'], sub: 'Parcerias, investimento e imprensa' },
   { id: 'o-problema', linhas: ['O problema'], sub: 'Entre a fábrica e o motor' },
+  { id: 'privacidade', linhas: ['Privacidade'], sub: 'Como tratamos os seus dados' },
   { id: 'para-quem', linhas: ['Para quem é'], sub: 'Uma cadeia inteira que ganha' },
   { id: 'para-marcas', linhas: ['Para marcas'], sub: 'Proteja o nome que você construiu' },
   { id: 'para-envasadoras', linhas: ['Para envasadoras'], sub: 'Prove a qualidade sem parar a linha' },

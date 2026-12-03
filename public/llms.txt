@@ -15,6 +15,7 @@
   - [Quem dirige](https://spectrify.com.br/para-quem-dirige/)
 - [Como funciona](https://spectrify.com.br/como-funciona/): passo a passo, o que cada resultado significa (código reconhecido, genuíno, atenção, suspeito, fraude), o que a plataforma faz e não faz, e perguntas frequentes.
 - [Sobre](https://spectrify.com.br/sobre/): propósito, missão, visão, valores, a marca e quem está por trás.
+- [Privacidade](https://spectrify.com.br/privacidade/): política de privacidade do site (LGPD): dados tratados, finalidades, prestadores e direitos.
 - [Contato](https://spectrify.com.br/contato/): marcas, envasadoras, oficinas, investimento e imprensa.
 
 ## Fatos úteis

@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+
+const dados = [
+  { dado: 'Nome, e-mail, assunto e mensagem', quando: 'Quando você envia o formulário de contato', para: 'Responder à sua mensagem', base: 'Consentimento', quem: 'Formspree (recebe e encaminha o formulário) e a caixa de e-mail da Spectrify' },
+  { dado: 'Registro do seu aceite', quando: 'Quando você marca a caixa de concordância no formulário', para: 'Comprovar o consentimento', base: 'Consentimento', quem: 'Formspree' },
+  { dado: 'Dados técnicos do navegador e do dispositivo, endereço IP e padrão de uso da página', quando: 'Quando você toca no formulário, para o reCAPTCHA avaliar se quem envia é uma pessoa', para: 'Segurança e prevenção de spam e de fraude', base: 'Legítimo interesse', quem: 'Google (reCAPTCHA)' },
+  { dado: 'Número de WhatsApp e conteúdo da conversa', quando: 'Quando você toca no botão de WhatsApp e envia mensagem', para: 'Conversar com você', base: 'Consentimento (você inicia a conversa)', quem: 'WhatsApp (Meta)' },
+  { dado: 'Dados técnicos de acesso, como endereço IP', quando: 'Quando você abre qualquer página do site', para: 'Entregar o site e manter sua segurança', base: 'Legítimo interesse', quem: 'GitHub (hospedagem do site)' },
+];
+---
+<Base
+  titulo="Política de Privacidade"
+  descricao="Como a Spectrify trata os dados de quem visita o site e entra em contato: o que coletamos, por quê, com quem compartilhamos e como exercer seus direitos pela LGPD."
+  caminho="/privacidade/"
+  og="/og/privacidade.png"
+  jsonLd={[{
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Política de Privacidade da Spectrify',
+    url: 'https://spectrify.com.br/privacidade/',
+  }]}
+>
+  <section>
+    <div class="narrow">
+      <span class="eyebrow">Privacidade</span>
+      <h1>Política de Privacidade</h1>
+      <p class="lead">Sem letra miúda: aqui está o que acontece com os seus dados quando você visita o site ou fala com a gente.</p>
+      <p class="data">Última atualização: 2 de dezembro de 2026</p>
+
+      <h2>Quem somos</h2>
+      <p>A Spectrify é produzida pela <strong>Lucas R Tavares Tech Ltda</strong> (CNPJ 31.706.323/0001-29), de Curitiba, Paraná. Para esta política, a empresa é a controladora dos dados tratados neste site.</p>
+      <p>Esta política vale para o <strong>site spectrify.com.br</strong>. A plataforma e o aplicativo ainda estão em construção e terão política própria quando forem lançados.</p>
+
+      <h2>O resumo</h2>
+      <ul class="lista">
+        <li>O site <strong>não usa</strong> cookies de publicidade, de análise ou de rastreamento.</li>
+        <li>Só coletamos o que você nos envia pelo formulário ou pelo WhatsApp, mais o mínimo técnico para o site funcionar com segurança.</li>
+        <li>Usamos seus dados apenas para responder ao seu contato.</li>
+        <li>Não vendemos nem cedemos seus dados para publicidade.</li>
+      </ul>
+
+      <h2>O que tratamos, por quê e com quem</h2>
+      <div class="tabela" role="region" aria-label="Quadro de dados tratados" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Dado</th><th scope="col">Quando</th><th scope="col">Para quê</th><th scope="col">Base legal</th><th scope="col">Quem trata</th></tr></thead>
+          <tbody>
+            {dados.map((d) => (
+              <tr><th scope="row">{d.dado}</th><td>{d.quando}</td><td>{d.para}</td><td>{d.base}</td><td>{d.quem}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Cookies e armazenamento no navegador</h2>
+      <p>O site guarda no seu navegador apenas a sua preferência de tema (claro ou escuro). Ela não identifica você e não sai do seu aparelho.</p>
+      <p>O reCAPTCHA, do Google, só é carregado quando você toca no formulário de contato. Quando carregado, ele pode usar cookies e identificadores próprios para distinguir pessoas de robôs. Isso é regido pela <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade do Google<span class="sr-only"> (abre em nova aba)</span></a> e pelos <a href="https://policies.google.com/terms" target="_blank" rel="noopener">termos de serviço<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+      <p>Se um dia passarmos a usar ferramentas de análise ou de publicidade, vamos pedir o seu consentimento antes e atualizar esta página.</p>
+
+      <h2>Com quem compartilhamos</h2>
+      <p>Compartilhamos dados apenas com os prestadores que fazem o site e o contato funcionarem: Formspree (formulário), Google (reCAPTCHA), GitHub (hospedagem), Microsoft (caixa de e-mail) e WhatsApp, da Meta (conversas iniciadas por você). Cada um trata os dados nos limites do serviço que presta.</p>
+      <p>Alguns desses prestadores armazenam ou processam dados fora do Brasil. Nesses casos, buscamos prestadores que ofereçam garantias de proteção compatíveis com a LGPD.</p>
+
+      <h2>Por quanto tempo guardamos</h2>
+      <p>Guardamos as mensagens pelo tempo necessário para responder ao seu contato e para cumprir eventuais obrigações legais. Depois disso, os dados são eliminados ou anonimizados.</p>
+
+      <h2>Seus direitos</h2>
+      <p>Pela LGPD, você pode, a qualquer momento:</p>
+      <ul class="lista">
+        <li>confirmar se tratamos dados seus e acessá-los;</li>
+        <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+        <li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários;</li>
+        <li>pedir a portabilidade dos seus dados;</li>
+        <li>saber com quem compartilhamos os seus dados;</li>
+        <li>retirar o consentimento e pedir a eliminação dos dados tratados com base nele;</li>
+        <li>reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</li>
+      </ul>
+      <p>Para exercer qualquer um desses direitos, escreva para <a href="mailto:juntos@spectrify.com.br">juntos@spectrify.com.br</a>. Respondemos pessoalmente.</p>
+
+      <h2>Segurança</h2>
+      <p>O site é entregue por conexão segura (HTTPS), não guarda senhas nem dados de pagamento e não pede nenhum dado além do necessário para o contato. Mesmo assim, nenhuma transmissão pela internet é totalmente livre de risco, e por isso pedimos que você não envie informações sensíveis pelo formulário.</p>
+
+      <h2>Mudanças nesta política</h2>
+      <p>Podemos atualizar este texto quando o site ou a lei mudarem. A data no topo da página mostra a última revisão.</p>
+
+      <h2>Fale com a gente</h2>
+      <p>Dúvidas sobre privacidade: <a href="mailto:juntos@spectrify.com.br">juntos@spectrify.com.br</a> ou pela <a href="/contato/">página de contato</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+  .data { color: var(--ink-muted); font-size: 0.9rem; }
+  .lista { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+  .lista li::marker { color: var(--espectro-ink); }
+  .tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--surface-100); font-size: 0.85rem; color: var(--ink-muted); }
+  tbody th { font-weight: 600; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  td { color: var(--ink-muted); }
+</style>
